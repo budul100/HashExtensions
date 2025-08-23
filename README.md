@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![NuGet](https://img.shields.io/nuget/v/budul.HashExtensions.svg)](https://www.nuget.org/packages/budul.HashExtensions/)
 
-HashExtensions is a C# library providing advanced, flexible, and efficient hashing utilities for sequences, collections, and strings. It is designed for .NET Standard 2.1 and .NET 6/7/8, making it compatible with a wide range of modern .NET applications.
+HashExtensions is a C# library providing advanced, flexible, and efficient hashing utilities for sequences, collections, and strings. It is designed for .NET Standard 2.1 and .NET 6/7/8.
 
 ## Features
 
