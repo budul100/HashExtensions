@@ -1,8 +1,10 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
 		<AssemblyName>HashExtensions</AssemblyName>
-		<AssemblyVersion>2.0.0</AssemblyVersion>
+		<AssemblyVersion>3.0.0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<Version>$(AssemblyVersion)</Version>
 		<Authors>budul</Authors>
@@ -11,11 +13,9 @@
 		<RepositoryUrl>https://github.com/budul100/HashExtensions</RepositoryUrl>
 		<PackageTags>Hash,Hash calculation, Enumerable hashes, Enumerable hash calculation</PackageTags>
 		<Description>Multiple extension methods to generate hashes from different data types</Description>
-		<TargetFrameworks>net8.0;net6.0;net7.0;netstandard2.1</TargetFrameworks>
 		<DebugType>portable</DebugType>
 		<OutputType>Library</OutputType>
 		<PackageProjectUrl>https://www.nuget.org/packages/budul.HashExtensions</PackageProjectUrl>
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<IncludeSymbols>true</IncludeSymbols>

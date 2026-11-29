@@ -1,58 +1,68 @@
 # HashExtensions
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![NuGet](https://img.shields.io/nuget/v/budul.HashExtensions.svg)](https://www.nuget.org/packages/budul.HashExtensions/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT) [![NuGet](https://img.shields.io/nuget/v/budul.HashExtensions.svg)](https://www.nuget.org/packages/budul.HashExtensions/)
 
-HashExtensions is a C# library providing advanced, flexible, and efficient hashing utilities for sequences, collections, and strings. It is designed for .NET Standard 2.1 and .NET 6/7/8.
+HashExtensions is a C# library providing flexible and efficient hashing utilities for sequences, collections, and strings. It targets .NET 10.
 
 ## Features
 
 - **Sequence Hashing:** Compute hashes for sequences, collections, or arrays, with support for:
   - Order-sensitive, order-insensitive, and direction-insensitive hashing
   - Hashing based on specific properties or multiple properties
-- **Static Hash Generation:** Generate fixed-length numeric or alphanumeric hashes from strings or collections of strings
-- **Customizable Hash Length:** Control the length of generated hashes (1–12 digits/characters)
-- **Optimized Performance:** Uses precomputed values and efficient algorithms for fast hash calculation
+- **Static Hash Generation:** Generate fixed-length numeric or alphanumeric hashes from strings or collections of strings. The results are stable across processes, machines, and runs
+- **Customizable Hash Length:** Control the length of generated hashes (1 to 12 digits/characters)
+- **Optimized Performance:** Single enumeration, span-based hashing, and allocation-free hashing of short strings
 
 ## Installation
 
-Add the source file to your project or build as a class library and reference it.
+```
+dotnet add package budul.HashExtensions
+```
 
 ## Usage
 
 ### Sequence Hashing
 
+Sequence hashes are based on `System.HashCode`. They are consistent within a process, but **not stable across processes**. Do not persist them.
+
 ```csharp
 using HashExtensions;
 
-// Hash a sequence of objects 
+// Hash a sequence of objects
 int hash = Extensions.GetSequenceHash(item1, item2, item3);
 
-// Hash a collection with a property selector 
+// Hash a collection with a property selector
 int hash = myList.GetSequenceHash(x => x.Id);
 
-// Order-insensitive hash 
+// Hash a collection with multiple property selectors
+int hash = myList.GetSequenceHash(x => x.Id, x => x.Name);
+
+// Order-insensitive hash (items do not need to be comparable)
 int hash = myList.GetSequenceHashOrdered();
 
-// Direction-insensitive hash 
+// Direction-insensitive hash
 int hash = myList.GetSequenceHashDirected();
 ```
 
 ### Static Hash Generation
 
+Static hashes are derived from SHA-256 and always return the same result for the same input.
+
 ```csharp
 using HashExtensions;
 
-// Numeric hash from strings 
+// Numeric hash from strings
 ulong numHash = Extensions.GetStaticHashNumber("foo", "bar");
 
-// Alphanumeric hash from strings 
+// Alphanumeric hash from strings
 string textHash = Extensions.GetStaticHashText("foo", "bar");
 
-// Control hash length (1–12) 
-ulong shortHash = "example".GetStaticHashNumber(length: 6); 
+// Control hash length (1 to 12)
+ulong shortHash = "example".GetStaticHashNumber(length: 6);
 string shortTextHash = "example".GetStaticHashText(length: 8);
 ```
 
+Collections of strings are hashed value by value, including the length of each value. `["a\nb"]` and `["a", "b"]` therefore produce different hashes. Null and empty inputs result in `0` (numeric) or an empty string (text).
 
 ## API Reference
 
@@ -60,14 +70,18 @@ See [HashExtensions/Extensions.cs](HashExtensions/Extensions.cs) for full docume
 
 ## Target Frameworks
 
-- .NET Standard 2.1
-- .NET 6
-- .NET 7
-- .NET 8
+- .NET 10
+
+## Migration to 3.0
+
+- Only .NET 10 is supported. Older target frameworks (.NET Standard 2.1, .NET 6/7/8) were dropped.
+- The values of `GetStaticHashNumber` and `GetStaticHashText` changed (new hash derivation and collection hashing). Re-calculate stored hashes.
+- `GetSequenceHash<T>(params Func<T, object>[])` was removed. It hashed the delegates, not the values.
+- `GetSequenceHashOrdered` no longer requires comparable items.
 
 ## License
 
-See [LICENSE](LICENSE) for details.
+MIT
 
 ## Contributing
 
