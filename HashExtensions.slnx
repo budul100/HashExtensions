@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HashExtensions/HashExtensions.csproj" />
+  <Project Path="HashExtensionsTests/HashExtensionsTests.csproj" />
+</Solution>
