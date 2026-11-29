@@ -80,13 +80,19 @@ public static class Extensions
     public static int GetSequenceHash<T>(this IEnumerable<T>? items)
     {
         if (items is null)
+        {
             return 0;
+        }
 
         if (items is T[] array)
+        {
             return ComputeSequenceHash<T>(array, reverse: false);
+        }
 
         if (items is List<T> list)
+        {
             return ComputeSequenceHash<T>(CollectionsMarshal.AsSpan(list), reverse: false);
+        }
 
         var hash = new HashCode();
         var count = 0;
@@ -108,7 +114,9 @@ public static class Extensions
         ArgumentNullException.ThrowIfNull(property);
 
         if (items is null)
+        {
             return 0;
+        }
 
         var hash = new HashCode();
         var count = 0;
@@ -128,7 +136,9 @@ public static class Extensions
     public static int GetSequenceHash<T>(this IEnumerable<T>? items, params Func<T, object?>[] properties)
     {
         if (items is null)
+        {
             return 0;
+        }
 
         ArgumentNullException.ThrowIfNull(properties);
 
@@ -158,7 +168,9 @@ public static class Extensions
     public static int GetSequenceHashDirected<T>(this IEnumerable<T>? items)
     {
         if (items is null)
+        {
             return 0;
+        }
 
         var array = items as T[] ?? items.ToArray();
 
@@ -195,7 +207,9 @@ public static class Extensions
     public static int GetSequenceHashOrdered<T>(this IEnumerable<T>? items)
     {
         if (items is null)
+        {
             return 0;
+        }
 
         var codes = items
             .Select(item => EqualityComparer<T>.Default.GetHashCode(item!))
@@ -254,7 +268,9 @@ public static class Extensions
         ValidateHashLength(length, nameof(length));
 
         if (string.IsNullOrEmpty(value))
+        {
             return 0;
+        }
 
         Span<byte> hash = stackalloc byte[SHA256.HashSizeInBytes];
         ComputeHash(value, hash);
@@ -298,7 +314,9 @@ public static class Extensions
         ValidateHashLength(length, nameof(length));
 
         if (string.IsNullOrEmpty(value))
+        {
             return string.Empty;
+        }
 
         Span<byte> hash = stackalloc byte[SHA256.HashSizeInBytes];
         ComputeHash(value, hash);
@@ -343,7 +361,9 @@ public static class Extensions
     private static int Complete(ref HashCode hash, int count)
     {
         if (count == 0)
+        {
             return 0;
+        }
 
         hash.Add(count);
 
@@ -381,7 +401,9 @@ public static class Extensions
     private static int ComputeSequenceHash<T>(ReadOnlySpan<T> items, bool reverse)
     {
         if (items.IsEmpty)
+        {
             return 0;
+        }
 
         var hash = new HashCode();
 
@@ -440,7 +462,9 @@ public static class Extensions
     private static bool TryComputeHash(IEnumerable<string?>? values, Span<byte> destination)
     {
         if (values is null)
+        {
             return false;
+        }
 
         using var hasher = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
 
@@ -460,11 +484,15 @@ public static class Extensions
             hasher.AppendData(prefix);
 
             if (text.Length > 0)
+            {
                 AppendUtf8(hasher, text);
+            }
         }
 
         if (!hasContent)
+        {
             return false;
+        }
 
         hasher.GetHashAndReset(destination);
 

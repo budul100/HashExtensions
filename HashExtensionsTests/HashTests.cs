@@ -6,7 +6,7 @@ using Xunit;
 
 namespace HashExtensionsTests;
 
-public class HashExtensionsTests
+public class HashTests
 {
     #region Private Fields
 
@@ -35,7 +35,7 @@ public class HashExtensionsTests
     #region Public Methods
 
     [Fact]
-    public void GetSequenceHashDirected_EnumeratesSourceOnlyOnce()
+    public void GetSequenceHashDirected_AnySource_ShouldEnumerateOnlyOnce()
     {
         // Arrange
         var calls = 0;
@@ -66,20 +66,7 @@ public class HashExtensionsTests
     }
 
     [Fact]
-    public void GetSequenceHashOrdered_DifferentOrders_ShouldBeEqual()
-    {
-        // Arrange & Act
-        var hash1 = Extensions.GetSequenceHashOrdered("a", "b", "c");
-        var hash2 = Extensions.GetSequenceHashOrdered("c", "b", "a");
-        var hash3 = Extensions.GetSequenceHashOrdered("a", "c", "b");
-
-        // Assert
-        Assert.Equal(hash1, hash2);
-        Assert.Equal(hash1, hash3);
-    }
-
-    [Fact]
-    public void GetSequenceHashOrdered_EnumeratesSourceOnlyOnce()
+    public void GetSequenceHashOrdered_AnySource_ShouldEnumerateOnlyOnce()
     {
         // Arrange
         var calls = 0;
@@ -97,6 +84,19 @@ public class HashExtensionsTests
     }
 
     [Fact]
+    public void GetSequenceHashOrdered_DifferentOrders_ShouldBeEqual()
+    {
+        // Arrange & Act
+        var hash1 = Extensions.GetSequenceHashOrdered("a", "b", "c");
+        var hash2 = Extensions.GetSequenceHashOrdered("c", "b", "a");
+        var hash3 = Extensions.GetSequenceHashOrdered("a", "c", "b");
+
+        // Assert
+        Assert.Equal(hash1, hash2);
+        Assert.Equal(hash1, hash3);
+    }
+
+    [Fact]
     public void GetSequenceHashOrdered_NotComparableItems_ShouldNotThrow()
     {
         // Arrange & Act (int, string and double are not comparable to each other)
@@ -105,6 +105,24 @@ public class HashExtensionsTests
 
         // Assert
         Assert.Equal(hash1, hash2);
+    }
+
+    [Fact]
+    public void GetSequenceHash_AnySource_ShouldEnumerateOnlyOnce()
+    {
+        // Arrange
+        var calls = 0;
+        var source = Enumerable.Range(1, 3).Select(i =>
+        {
+            calls++;
+            return i;
+        });
+
+        // Act
+        _ = source.GetSequenceHash();
+
+        // Assert
+        Assert.Equal(3, calls);
     }
 
     [Fact]
@@ -129,24 +147,6 @@ public class HashExtensionsTests
 
         // Assert
         Assert.Equal(0, result);
-    }
-
-    [Fact]
-    public void GetSequenceHash_EnumeratesSourceOnlyOnce()
-    {
-        // Arrange
-        var calls = 0;
-        var source = Enumerable.Range(1, 3).Select(i =>
-        {
-            calls++;
-            return i;
-        });
-
-        // Act
-        _ = source.GetSequenceHash();
-
-        // Assert
-        Assert.Equal(3, calls);
     }
 
     [Fact]
@@ -250,6 +250,21 @@ public class HashExtensionsTests
 
         // Assert
         Assert.NotEqual(result1, result2);
+    }
+
+    [Theory]
+    [InlineData(4, 1000, 9999)]
+    [InlineData(6, 100000, 999999)]
+    public void GetStaticHashNumber_DigitLimits_ShouldBeRespected(int length, ulong minExpected, ulong maxExpected)
+    {
+        // Arrange
+        const string input = "TestString";
+
+        // Act
+        var result = input.GetStaticHashNumber(length);
+
+        // Assert
+        Assert.InRange(result, minExpected, maxExpected);
     }
 
     [Fact]
@@ -371,21 +386,6 @@ public class HashExtensionsTests
 
         // Assert
         Assert.Equal(result1, result2);
-    }
-
-    [Theory]
-    [InlineData(4, 1000, 9999)]
-    [InlineData(6, 100000, 999999)]
-    public void GetStaticHashNumber_ShouldRespectDigitLimits(int length, ulong minExpected, ulong maxExpected)
-    {
-        // Arrange
-        const string input = "TestString";
-
-        // Act
-        var result = input.GetStaticHashNumber(length);
-
-        // Assert
-        Assert.InRange(result, minExpected, maxExpected);
     }
 
     [Theory]
@@ -546,6 +546,23 @@ public class HashExtensionsTests
         Assert.Equal(string.Empty, result);
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(8)]
+    [InlineData(12)]
+    public void GetStaticHashText_RequestedLength_ShouldReturnCorrectLength(int length)
+    {
+        // Arrange & Act
+        var result1 = RandomText.GetStaticHashText(length);
+        var result2 = "1234567890".GetStaticHashText(length);
+        var result3 = "1".GetStaticHashText(length);
+
+        // Assert
+        Assert.Equal(length, result1.Length);
+        Assert.Equal(length, result2.Length);
+        Assert.Equal(length, result3.Length);
+    }
+
     [Fact]
     public void GetStaticHashText_SameInputs_ShouldProduceSameResults()
     {
@@ -558,23 +575,6 @@ public class HashExtensionsTests
 
         // Assert
         Assert.Equal(result1, result2);
-    }
-
-    [Theory]
-    [InlineData(1)]
-    [InlineData(8)]
-    [InlineData(12)]
-    public void GetStaticHashText_ShouldReturnCorrectLength(int length)
-    {
-        // Arrange & Act
-        var result1 = RandomText.GetStaticHashText(length);
-        var result2 = "1234567890".GetStaticHashText(length);
-        var result3 = "1".GetStaticHashText(length);
-
-        // Assert
-        Assert.Equal(length, result1.Length);
-        Assert.Equal(length, result2.Length);
-        Assert.Equal(length, result3.Length);
     }
 
     [Fact]
