@@ -1,8 +1,16 @@
 # HashExtensions
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT) [![NuGet](https://img.shields.io/nuget/v/budul.HashExtensions.svg)](https://www.nuget.org/packages/budul.HashExtensions/)
+[![NuGet](https://img.shields.io/nuget/v/budul.HashExtensions.svg)](https://www.nuget.org/packages/budul.HashExtensions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 HashExtensions is a C# library providing flexible and efficient hashing utilities for sequences, collections, and strings. It targets .NET 10.
+
+## Installation
+
+```powershell
+dotnet add package budul.HashExtensions
+```
+
+Targets `net10.0`.
 
 ## Features
 
@@ -12,12 +20,6 @@ HashExtensions is a C# library providing flexible and efficient hashing utilitie
 - **Static Hash Generation:** Generate fixed-length numeric or alphanumeric hashes from strings or collections of strings. The results are stable across processes, machines, and runs
 - **Customizable Hash Length:** Control the length of generated hashes (1 to 12 digits/characters)
 - **Optimized Performance:** Single enumeration, span-based hashing, and allocation-free hashing of short strings
-
-## Installation
-
-```
-dotnet add package budul.HashExtensions
-```
 
 ## Usage
 
@@ -29,7 +31,7 @@ Sequence hashes are based on `System.HashCode`. They are consistent within a pro
 using HashExtensions;
 
 // Hash a sequence of objects
-int hash = Extensions.GetSequenceHash(item1, item2, item3);
+int hash = HashExtensions.Extensions.GetSequenceHash(item1, item2, item3);
 
 // Hash a collection with a property selector
 int hash = myList.GetSequenceHash(x => x.Id);
@@ -52,10 +54,10 @@ Static hashes are derived from SHA-256 and always return the same result for the
 using HashExtensions;
 
 // Numeric hash from strings
-ulong numHash = Extensions.GetStaticHashNumber("foo", "bar");
+ulong numHash = HashExtensions.Extensions.GetStaticHashNumber("foo", "bar");
 
 // Alphanumeric hash from strings
-string textHash = Extensions.GetStaticHashText("foo", "bar");
+string textHash = HashExtensions.Extensions.GetStaticHashText("foo", "bar");
 
 // Control hash length (1 to 12)
 ulong shortHash = "example".GetStaticHashNumber(length: 6);
@@ -68,21 +70,22 @@ Collections of strings are hashed value by value, including the length of each v
 
 See [HashExtensions/Extensions.cs](HashExtensions/Extensions.cs) for full documentation and XML comments.
 
-## Target Frameworks
-
-- .NET 10
-
 ## Migration to 3.0
 
-- Only .NET 10 is supported. Older target frameworks (.NET Standard 2.1, .NET 6/7/8) were dropped.
+- Only `net10.0` is supported. Older target frameworks (.NET Standard 2.1, .NET 6/7/8) were dropped.
 - The values of `GetStaticHashNumber` and `GetStaticHashText` changed (new hash derivation and collection hashing). Re-calculate stored hashes.
 - `GetSequenceHash<T>(params Func<T, object>[])` was removed. It hashed the delegates, not the values.
 - `GetSequenceHashOrdered` no longer requires comparable items.
 
+## Build and test
+
+```powershell
+dotnet build
+dotnet test
+```
+
+The tests use xUnit.net v3 on Microsoft.Testing.Platform, the runner is configured in `global.json`.
+
 ## License
 
-MIT
-
-## Contributing
-
-Contributions, issues, and feature requests are welcome!
+MIT, see [LICENSE](LICENSE).

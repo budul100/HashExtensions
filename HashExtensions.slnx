@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/Additionals/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="HashExtensions/HashExtensions.csproj" />
   <Project Path="HashExtensionsTests/HashExtensionsTests.csproj" />
 </Solution>

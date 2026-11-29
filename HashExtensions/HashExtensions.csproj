@@ -1,35 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
-		<Nullable>enable</Nullable>
-		<AssemblyName>HashExtensions</AssemblyName>
-		<AssemblyVersion>3.0.0</AssemblyVersion>
-		<FileVersion>$(AssemblyVersion)</FileVersion>
-		<Version>$(AssemblyVersion)</Version>
-		<Authors>budul</Authors>
-		<PackageId>budul.HashExtensions</PackageId>
-		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<RepositoryUrl>https://github.com/budul100/HashExtensions</RepositoryUrl>
-		<PackageTags>Hash,Hash calculation, Enumerable hashes, Enumerable hash calculation</PackageTags>
-		<Description>Multiple extension methods to generate hashes from different data types</Description>
-		<DebugType>portable</DebugType>
-		<OutputType>Library</OutputType>
-		<PackageProjectUrl>https://www.nuget.org/packages/budul.HashExtensions</PackageProjectUrl>
-		<GenerateDocumentationFile>true</GenerateDocumentationFile>
-		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<IncludeSymbols>true</IncludeSymbols>
-		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
-		<PublishRepositoryUrl>true</PublishRepositoryUrl>
-		<EmbedUntrackedSources>true</EmbedUntrackedSources>
-	</PropertyGroup>
+  <PropertyGroup>
+    <Version>3.1.0</Version>
+    <PackageId>budul.HashExtensions</PackageId>
+    <Description>Multiple extension methods to generate hashes from different data types</Description>
+    <PackageTags>hash;hash-calculation;enumerable-hashes;enumerable-hash-calculation</PackageTags>
+    <PackageProjectUrl>https://github.com/budul100/HashExtensions</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/budul100/HashExtensions</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
 
-	<ItemGroup>
-		<None Include="../README.md" Pack="true" PackagePath="\"/>
-	</ItemGroup>
-
-	<PropertyGroup Condition="'$(Configuration)'=='Release'">
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-	</PropertyGroup>
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>
