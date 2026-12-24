@@ -6,5 +6,5 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="HashExtensions/HashExtensions.csproj" />
-  <Project Path="HashExtensionsTests/HashExtensionsTests.csproj" />
+  <Project Path="HashExtensions.Tests/HashExtensions.Tests.csproj" />
 </Solution>

@@ -1,10 +1,10 @@
 using System;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
-using HashExtensions;
 using Xunit;
 
-namespace HashExtensionsTests;
+namespace HashExtensions.Tests;
 
 public class HashTests
 {
@@ -169,7 +169,7 @@ public class HashTests
         var source = Enumerable.Range(1, 3).Select(i =>
         {
             calls++;
-            return (Id: i, Name: i.ToString());
+            return (Id: i, Name: i.ToString(provider: CultureInfo.InvariantCulture));
         });
 
         // Act
@@ -334,7 +334,10 @@ public class HashTests
         // Arrange
         const int count = 20000;
         var firstDigits = Enumerable.Range(0, count)
-            .Select(i => i.ToString().GetStaticHashNumber(6).ToString()[0])
+            .Select(i => i
+                .ToString(provider: CultureInfo.InvariantCulture)
+                .GetStaticHashNumber(6)
+                .ToString(provider: CultureInfo.InvariantCulture)[0])
             .GroupBy(c => c)
             .ToDictionary(g => g.Key, g => g.Count());
 
